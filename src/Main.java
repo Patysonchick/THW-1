@@ -1,0 +1,101 @@
+import java.util.Scanner;
+
+enum Entities {
+    MonsterBig,
+    MonsterSmall,
+    Castle,
+    Hero,
+    Null
+}
+
+class Hero {
+    public int lifes;
+    public int x;
+    public int y;
+}
+
+public class Main {
+    private static void print_row() {
+        System.out.print("+");
+        for (int i = 0; i < 5; i++) {
+            System.out.print(" -- +");
+        }
+        System.out.println();
+    }
+
+    private static void print_map(Entities[][] entities_map) { // TODO! сделать ссылку, иначе каждый раз копируется карта
+        for (int i = 0; i < 5; i++) {
+            print_row();
+            System.out.print("| ");
+            for (int j = 0; j < 5; j++) {
+                Entities symbol = entities_map[i][j];
+                switch (symbol) {
+                    case MonsterBig -> System.out.print("Мб");
+                    case MonsterSmall -> System.out.print("Мм");
+                    case Castle -> System.out.print("З ");
+                    case Hero -> System.out.print("Гг");
+                    case Null -> System.out.print("  ");
+                }
+                System.out.print(" | ");
+            }
+            System.out.println();
+        }
+        print_row();
+    }
+
+    public static void main(String[] args) {
+        Entities[][] entities_map = {
+                {Entities.Castle, Entities.MonsterBig, Entities.MonsterBig, Entities.MonsterSmall, Entities.MonsterSmall},
+                {Entities.MonsterBig, Entities.MonsterBig, Entities.Null, Entities.MonsterSmall, Entities.MonsterBig},
+                {Entities.MonsterSmall, Entities.Null, Entities.MonsterSmall, Entities.Null, Entities.MonsterSmall},
+                {Entities.Null, Entities.MonsterBig, Entities.MonsterSmall, Entities.MonsterSmall, Entities.MonsterSmall},
+                {Entities.Null, Entities.Null, Entities.Hero, Entities.Null, Entities.Null}
+        };
+
+        Hero hero = new Hero();
+        hero.lifes = 3;
+        hero.x = 2;
+        hero.y = 4;
+//        System.out.println(entities_map[hero.y][hero.x]);
+
+        while ((hero.x != 0 || hero.y != 0) && hero.lifes > 0) {
+            System.out.print("\033[H\033[J");
+            System.out.println("x:" + hero.x + " y:" + hero.y);
+
+            print_map(entities_map);
+
+            System.out.println("\nЖизни " + hero.lifes);
+
+            // W - вперёд
+            // A - влево
+            // S - назад
+            // D - вправо
+            System.out.println("Введите действие:");
+
+            Scanner in = new Scanner(System.in);
+            char action = Character.toLowerCase(in.next().charAt(0));
+            // TODO! сделать проверку на дурака, проверять координаты
+            System.out.print("Действие: ");
+            switch (action) {
+                case 'w':
+                    hero.y--;
+                    System.out.println("вперёд");
+                    break;
+                case 'a':
+                    hero.x--;
+                    System.out.println("влево");
+                    break;
+                case 's':
+                    hero.y++;
+                    System.out.println("назад");
+                    break;
+                case 'd':
+                    hero.x++;
+                    System.out.println("вправо");
+                    break;
+                default:
+                    System.out.println("Неизвестное действие");
+            }
+        }
+    }
+}
