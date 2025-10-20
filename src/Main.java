@@ -9,7 +9,7 @@ enum Entities {
 }
 
 class Hero {
-    public int lifes;
+    public int lives;
     public int x;
     public int y;
 }
@@ -53,13 +53,19 @@ public class Main {
         };
 
         Hero hero = new Hero();
-        hero.lifes = 3;
+        hero.lives = 3;
         hero.x = 2;
         hero.y = 4;
-//        System.out.println(entities_map[hero.y][hero.x]);
 
         Scanner in = new Scanner(System.in);
-        while ((hero.x != 0 || hero.y != 0) && hero.lifes > 0) {
+
+        System.out.println("THW-1");
+        System.out.println("Введите уровень сложности:");
+        int difficulty = in.nextInt();
+        System.out.print("\033[H\033[J");
+        System.out.flush();
+
+        while ((hero.x != 0 || hero.y != 0) && hero.lives > 0) {
             System.out.print("\033[H\033[J");
             System.out.flush();
 
@@ -67,7 +73,7 @@ public class Main {
 
             print_map(entities_map);
 
-            System.out.println("\nЖизни " + hero.lifes);
+            System.out.println("\nЖизни " + hero.lives);
 
             // W - вперёд
             // A - влево
@@ -106,10 +112,10 @@ public class Main {
                 System.out.print("Загадака: ");
                 switch (enemy) {
                     case MonsterBig -> {
-                        System.out.print(hero.x + "*" + hero.y + "=");
-                        int res = hero.x * hero.y;
+                        System.out.print(hero.x + "*" + hero.y + "+" + (difficulty * difficulty + 1) + "=");
+                        int res = hero.x * hero.y + difficulty * difficulty + 1;
                         if (in.nextInt() != res) {
-                            hero.lifes--;
+                            hero.lives--;
                             System.out.println("-1 жизнь");
                         }
                     }
@@ -117,7 +123,7 @@ public class Main {
                         System.out.print(hero.x + "+" + hero.y + "=");
                         int res = hero.x + hero.y;
                         if (in.nextInt() != res) {
-                            hero.lifes--;
+                            hero.lives--;
                             System.out.println("-1 жизнь");
                         }
                     }
@@ -126,7 +132,7 @@ public class Main {
             }
         }
 
-        if (hero.lifes <= 0) {
+        if (hero.lives <= 0) {
             System.out.print("\033[H\033[J");
             System.out.flush();
 
