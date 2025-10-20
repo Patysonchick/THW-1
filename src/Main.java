@@ -58,6 +58,7 @@ public class Main {
         hero.y = 4;
 //        System.out.println(entities_map[hero.y][hero.x]);
 
+        Scanner in = new Scanner(System.in);
         while ((hero.x != 0 || hero.y != 0) && hero.lifes > 0) {
             System.out.print("\033[H\033[J");
             System.out.flush();
@@ -74,7 +75,6 @@ public class Main {
             // D - вправо
             System.out.println("Введите действие:");
 
-            Scanner in = new Scanner(System.in);
             char action = Character.toLowerCase(in.next().charAt(0));
             // TODO! сделать проверку на дурака, проверять координаты
             System.out.print("Действие: ");
@@ -99,11 +99,31 @@ public class Main {
                 default:
                     System.out.println("Неизвестное действие");
             }
+            Entities enemy = entities_map[hero.y][hero.x];
             entities_map[hero.y][hero.x] = Entities.Hero;
 
-//            if(entities_map[hero.y][hero.x] != Entities.Null) {
-//
-//            }
+            if (enemy != Entities.Null) {
+                System.out.print("Загадака: ");
+                switch (enemy) {
+                    case MonsterBig -> {
+                        System.out.print(hero.x + "*" + hero.y + "=");
+                        int res = hero.x * hero.y;
+                        if (in.nextInt() != res) {
+                            hero.lifes--;
+                            System.out.println("-1 жизнь");
+                        }
+                    }
+                    case MonsterSmall -> {
+                        System.out.print(hero.x + "+" + hero.y + "=");
+                        int res = hero.x + hero.y;
+                        if (in.nextInt() != res) {
+                            hero.lifes--;
+                            System.out.println("-1 жизнь");
+                        }
+                    }
+                }
+
+            }
         }
 
         if (hero.lifes <= 0) {
