@@ -60,6 +60,8 @@ public class Main {
 
         while ((hero.x != 0 || hero.y != 0) && hero.lifes > 0) {
             System.out.print("\033[H\033[J");
+            System.out.flush();
+
             System.out.println("x:" + hero.x + " y:" + hero.y);
 
             print_map(entities_map);
@@ -96,6 +98,18 @@ public class Main {
                 default:
                     System.out.println("Неизвестное действие");
             }
+        }
+
+        if (hero.lifes <= 0) {
+            System.out.print("\033[H\033[J");
+            System.out.flush();
+
+            System.out.println("Вы проиграли :(");
+        } else {
+            System.out.print("\033[H\033[J");
+            System.out.flush();
+
+            System.out.println("Вы выйграли!!!");
         }
     }
 }
