@@ -78,6 +78,7 @@ public class Main {
             char action = Character.toLowerCase(in.next().charAt(0));
             // TODO! сделать проверку на дурака, проверять координаты
             System.out.print("Действие: ");
+            entities_map[hero.y][hero.x] = Entities.Null;
             switch (action) {
                 case 'w':
                     hero.y--;
@@ -98,6 +99,11 @@ public class Main {
                 default:
                     System.out.println("Неизвестное действие");
             }
+            entities_map[hero.y][hero.x] = Entities.Hero;
+
+//            if(entities_map[hero.y][hero.x] != Entities.Null) {
+//
+//            }
         }
 
         if (hero.lifes <= 0) {
